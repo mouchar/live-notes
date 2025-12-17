@@ -54,6 +54,7 @@
 - [ ] T019 [P] Create frontend API client base in frontend/src/services/api.ts
 - [ ] T020 [P] Create frontend auth context/provider in frontend/src/contexts/AuthContext.tsx
 - [ ] T021 [P] Create LoadingSpinner component in frontend/src/components/LoadingSpinner.tsx (FR-025)
+- [ ] T021a [P] Frontend test for LoadingSpinner component in frontend/tests/components/LoadingSpinner.test.tsx
 - [ ] T022 Create App.tsx with routing structure in frontend/src/App.tsx
 - [ ] T023 Create main.tsx entry point in frontend/src/main.tsx
 
@@ -78,18 +79,24 @@
 - [ ] T028 [P] [US1] Unit test for auth service in backend/tests/unit/test_auth_service.py
 - [ ] T029 [P] [US1] Integration test for email registration flow in backend/tests/integration/test_auth_email.py
 - [ ] T030 [P] [US1] Frontend test for Login page in frontend/tests/components/Login.test.tsx
+- [ ] T030a [P] [US1] Frontend test for ProtectedRoute component in frontend/tests/components/ProtectedRoute.test.tsx
 
 ### Implementation for User Story 1
 
-- [ ] T031 [US1] Implement JWT token utilities in backend/src/services/auth.py (create_token, verify_token)
+- [ ] T031 [US1] Implement JWT token utilities in backend/src/services/auth.py (create_token, verify_token, TTL: 1 week per FR-004)
 - [ ] T032 [US1] Implement password hashing with pwdlib in backend/src/services/auth.py
+- [ ] T032a [US1] Implement email format validation in backend/src/services/auth.py (FR-018)
+- [ ] T032b [US1] Implement password strength validation (min 8 chars) in backend/src/services/auth.py (FR-019)
 - [ ] T033 [US1] Implement user service (create, get_by_email, get_by_provider) in backend/src/services/users.py
+- [ ] T033a [US1] Add duplicate email check across auth methods in backend/src/services/users.py (FR-020)
 - [ ] T034 [US1] Implement email/password registration endpoint in backend/src/api/auth.py (POST /auth/register)
 - [ ] T035 [US1] Implement email/password login endpoint in backend/src/api/auth.py (POST /auth/login)
 - [ ] T036 [US1] Implement logout endpoint in backend/src/api/auth.py (POST /auth/logout)
 - [ ] T037 [US1] Implement current user endpoint in backend/src/api/auth.py (GET /auth/me)
 - [ ] T038 [US1] Implement GitHub OAuth endpoints in backend/src/api/auth.py (GET /auth/github/login, /callback)
 - [ ] T039 [US1] Implement Google OAuth endpoints in backend/src/api/auth.py (GET /auth/google/login, /callback)
+- [ ] T039a [US1] Add OAuth scope validation and error response for denied scopes in backend/src/api/auth.py (FR-021)
+- [ ] T039b [US1] Add frontend error display for OAuth scope denial in frontend/src/pages/Login.tsx (FR-021)
 - [ ] T040 [P] [US1] Create Login page component in frontend/src/pages/Login.tsx
 - [ ] T041 [P] [US1] Create Register page component in frontend/src/pages/Register.tsx
 - [ ] T042 [US1] Create auth service helpers in frontend/src/services/auth.ts (login, register, logout, getMe)
@@ -117,6 +124,7 @@
 - [ ] T049 [P] [US2] Unit test for notes service in backend/tests/unit/test_notes_service.py
 - [ ] T050 [P] [US2] Frontend test for Editor component in frontend/tests/components/Editor.test.tsx
 - [ ] T051 [P] [US2] Frontend test for Preview component in frontend/tests/components/Preview.test.tsx
+- [ ] T051a [P] [US2] Frontend test for SyntaxHelp component in frontend/tests/components/SyntaxHelp.test.tsx
 
 ### Implementation for User Story 2
 
