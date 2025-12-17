@@ -63,7 +63,7 @@ An authenticated user wants to browse their collection of notes and manage them 
 ### Edge Cases
 
 - What happens when a user tries to save a note exceeding 2 MiB?
-  - The system rejects the save and displays a clear error message indicating the size limit.
+  - The system rejects the save and displays the error message: "Text size limit exceeds 2 MiB."
 - What happens when a user's session expires while editing?
   - The system prompts re-authentication and preserves unsaved content in browser storage for recovery.
 - How does the system handle network errors during save?
@@ -71,31 +71,72 @@ An authenticated user wants to browse their collection of notes and manage them 
 - What happens when a user tries to access a note URL belonging to another user?
   - The system returns an access denied error without revealing the note exists.
 - What happens if social login provider is unavailable?
-  - The system displays a friendly error suggesting to try again or use an alternative login method.
+  - The system displays the error message: "[Provider Name] auth provider is not available. Try again later."
+- What happens if browser local storage is unavailable or full?
+  - Draft recovery is disabled and the user is notified that unsaved content cannot be preserved.
+- What happens when a user saves a note that was deleted elsewhere (e.g., another tab)?
+  - The system prompts the user to confirm: discard the unsaved content, or create a new note with the current content.
+- What happens when the same email exists with a different auth provider?
+  - The system enforces one authentication method per email. Users cannot link multiple providers to the same email.
+- What happens if a user denies required OAuth scopes (email, profile)?
+  - Access is denied and the user is informed that the required permissions were not granted.
+- What happens when multiple users/tabs edit the same note concurrently?
+  - The system follows last-save-wins semantics. No conflict resolution is provided in MVP.
 
 ## Requirements
 
 ### Functional Requirements
 
-- **FR-001**: System MUST allow users to authenticate via GitHub OAuth
-- **FR-002**: System MUST allow users to authenticate via Google OAuth
+#### Authentication
+
+- **FR-001**: System MUST allow users to authenticate via GitHub OAuth (required scopes: email, profile)
+- **FR-002**: System MUST allow users to authenticate via Google OAuth (required scopes: email, profile)
 - **FR-003**: System MUST allow users to register and authenticate with email and password
-- **FR-004**: System MUST create a user session upon successful authentication
+- **FR-004**: System MUST create a user session upon successful authentication with a TTL of 1 week
 - **FR-005**: System MUST allow users to sign out and terminate their session
+- **FR-018**: System MUST validate email format during registration
+- **FR-019**: System MUST enforce password strength requirements (minimum 8 characters)
+- **FR-020**: System MUST enforce one authentication method per email address (no provider linking)
+- **FR-021**: System MUST deny access if user does not grant required OAuth scopes (email, profile)
+
+#### Notes Management
+
 - **FR-006**: System MUST allow authenticated users to create new markdown notes
 - **FR-007**: System MUST allow authenticated users to edit their own notes
 - **FR-008**: System MUST allow authenticated users to delete their own notes
 - **FR-009**: System MUST display a list of notes belonging to the authenticated user
-- **FR-010**: System MUST provide a live preview pane that renders markdown as the user types
-- **FR-011**: System MUST update the preview pane in real-time (within 200ms of keystroke) during editing
-- **FR-012**: System MUST enforce a maximum note size of 2 MiB
+- **FR-012**: System MUST enforce a maximum note size of 2 MiB (2,097,152 bytes)
 - **FR-013**: System MUST prevent users from accessing, viewing, or modifying notes belonging to other users
 - **FR-014**: System MUST persist notes between sessions
 - **FR-015**: System MUST display note title and last-modified date in the notes list
-- **FR-016**: System MUST support standard markdown syntax (headings, bold, italic, lists, links, code blocks, images)
 - **FR-017**: System MUST provide confirmation before deleting a note
-- **FR-018**: System MUST validate email format during registration
-- **FR-019**: System MUST enforce password strength requirements (minimum 8 characters)
+- **FR-022**: System MUST follow last-save-wins semantics for concurrent edits (no conflict resolution in MVP)
+
+#### Editor & Preview
+
+- **FR-010**: System MUST provide a live preview pane that renders markdown as the user types
+- **FR-011**: System MUST update the preview pane in real-time (within 200ms from keystroke to render-complete) during editing
+- **FR-016**: System MUST support standard markdown syntax per CommonMark 0.31.2 (headings, bold, italic, lists, links, code blocks, images)
+- **FR-023**: System MUST provide a toggleable "Syntax Help" reference panel that does not obstruct the editor
+- **FR-024**: System MUST sanitize rendered markdown to prevent XSS attacks
+
+#### User Experience
+
+- **FR-025**: System MUST display a loading indicator (spinning wheel) during async operations (save, login, list fetch)
+- **FR-026**: System MUST notify users when draft recovery is unavailable due to local storage limitations
+
+#### Account Management
+
+- **FR-027**: System MUST allow users to delete their own account from the profile section
+- **FR-028**: System MUST require strong confirmation for account deletion (user must type "DELETE")
+- **FR-029**: System MUST delete all user notes and credentials when account is deleted
+
+### Non-Functional Requirements
+
+- **NFR-001**: Password recovery is not available in MVP
+- **NFR-002**: No API rate limiting in MVP
+- **NFR-003**: Responsive design is preferred, but primary focus is desktop environment
+- **NFR-004**: No WCAG accessibility compliance is guaranteed in MVP
 
 ### Key Entities
 
@@ -106,20 +147,28 @@ An authenticated user wants to browse their collection of notes and manage them 
 
 ### Measurable Outcomes
 
-- **SC-001**: Users can complete authentication (any method) in under 30 seconds
-- **SC-002**: Live preview updates are visible within 200ms of user input
+- **SC-001**: Users can complete authentication (any method) in under 30 seconds, excluding OAuth provider consent screen time
+- **SC-002**: Live preview updates are visible within 200ms of user input (keystroke to render-complete)
 - **SC-003**: Users can create, save, and retrieve a note in under 1 minute
 - **SC-004**: 100% of note access requests by non-owners are denied
-- **SC-005**: System supports at least 100 concurrent users without degradation
-- **SC-006**: Notes up to 2 MiB save successfully; notes exceeding 2 MiB are rejected with clear feedback
-- **SC-007**: Users can successfully recover unsaved work after session timeout 95% of the time
-- **SC-008**: 90% of users successfully create their first note without assistance
+- **SC-005**: System supports at least 100 concurrent users with response times remaining under 2x baseline (e.g., ≤400ms for preview operations)
+- **SC-006**: Notes up to 2 MiB save successfully; notes exceeding 2 MiB are rejected with error: "Text size limit exceeds 2 MiB."
 
 ## Assumptions
 
 - Users have modern web browsers with JavaScript enabled
 - OAuth providers (GitHub, Google) maintain standard OAuth 2.0 flows
 - Users have existing GitHub or Google accounts if choosing social login
-- Standard markdown syntax follows CommonMark specification
+- Standard markdown syntax follows CommonMark 0.31.2 specification
 - Network connectivity is generally reliable (intermittent failures are edge cases)
-- Browser local storage is available for draft recovery functionality
+- Browser local storage may be unavailable; draft recovery gracefully degrades with user notification
+
+## MVP Scope Exclusions
+
+The following features are explicitly excluded from MVP:
+
+- Password recovery/reset functionality
+- API rate limiting
+- WCAG accessibility compliance
+- Conflict resolution for concurrent edits
+- Multiple authentication providers per email (account linking)

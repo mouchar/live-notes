@@ -178,6 +178,7 @@ Run `pip install -e .` in the backend directory or `npm install` in frontend.
 | GET | `/auth/github/login` | GitHub OAuth redirect |
 | POST | `/auth/logout` | End session |
 | GET | `/auth/me` | Current user info |
+| DELETE | `/users/me` | Delete account (requires confirmation) |
 | GET | `/notes` | List notes |
 | POST | `/notes` | Create note |
 | GET | `/notes/{id}` | Get note |

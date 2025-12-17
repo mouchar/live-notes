@@ -33,5 +33,8 @@
 
 - All checklist items passed on initial validation
 - Specification is ready for `/speckit.clarify` or `/speckit.plan`
-- Key assumptions documented: CommonMark syntax, modern browsers, OAuth 2.0 standards
+- Key assumptions documented: CommonMark 0.31.2 syntax, modern browsers, OAuth 2.0 standards
 - Size constraint (2 MiB) explicitly captured in FR-012 and SC-006
+- **Updated 2025-12-17**: Added FR-020 through FR-029 (auth constraints, XSS prevention, loading indicators, account deletion)
+- **Updated 2025-12-17**: Added NFR-001 through NFR-004 (MVP scope exclusions)
+- **Updated 2025-12-17**: Removed SC-007/SC-008 (draft recovery and first-note metrics)

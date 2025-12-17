@@ -11,6 +11,8 @@ servers:
 tags:
   - name: auth
     description: Authentication endpoints
+  - name: users
+    description: User account management
   - name: notes
     description: Notes CRUD operations
 
@@ -195,6 +197,53 @@ paths:
                 $ref: '#/components/schemas/Error'
 
   # =============================================================================
+  # User Endpoints
+  # =============================================================================
+
+  /users/me:
+    delete:
+      tags: [users]
+      summary: Delete current user's account
+      description: |
+        Permanently deletes the authenticated user's account and all associated notes.
+        Requires confirmation by providing the literal string "DELETE" in the request body.
+        This action is irreversible (FR-027, FR-028, FR-029).
+      operationId: deleteAccount
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccountDeleteRequest'
+      responses:
+        '204':
+          description: Account deleted successfully
+          headers:
+            Set-Cookie:
+              description: Clear JWT cookie
+              schema:
+                type: string
+        '400':
+          description: Invalid confirmation (must type "DELETE")
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                invalidConfirmation:
+                  summary: Invalid confirmation string
+                  value:
+                    detail: "To confirm account deletion, you must type DELETE"
+        '401':
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  # =============================================================================
   # Notes Endpoints
   # =============================================================================
 
@@ -287,6 +336,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+              examples:
+                sizeLimitExceeded:
+                  summary: Note exceeds size limit
+                  value:
+                    detail: "Text size limit exceeds 2 MiB."
         '401':
           description: Not authenticated
           content:
@@ -359,6 +413,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+              examples:
+                sizeLimitExceeded:
+                  summary: Note exceeds size limit
+                  value:
+                    detail: "Text size limit exceeds 2 MiB."
         '401':
           description: Not authenticated
           content:
@@ -465,6 +524,15 @@ components:
         created_at:
           type: string
           format: date-time
+
+    AccountDeleteRequest:
+      type: object
+      required: [confirmation]
+      properties:
+        confirmation:
+          type: string
+          description: Must be the literal string "DELETE" to confirm account deletion
+          example: "DELETE"
 
     # --------------------------------------------------------------------------
     # Note Schemas
