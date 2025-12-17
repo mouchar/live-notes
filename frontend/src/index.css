@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply bg-parchment-50 text-ink-900 font-sans;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-accent-600 text-white hover:bg-accent-700 active:bg-accent-800;
+  }
+
+  .btn-secondary {
+    @apply bg-parchment-200 text-ink-700 hover:bg-parchment-300 active:bg-parchment-400;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-ink-600 hover:bg-parchment-200 active:bg-parchment-300;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700 active:bg-red-800;
+  }
+
+  .input {
+    @apply w-full px-4 py-2 rounded-lg border border-parchment-300 bg-white
+           focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent
+           placeholder-ink-400;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-parchment-200 p-6;
+  }
+}
+
+/* Markdown editor styles */
+.editor-textarea {
+  @apply font-mono text-sm leading-relaxed resize-none;
+  tab-size: 2;
+}
+
+/* Markdown preview prose styles */
+.prose-notes {
+  @apply prose prose-lg max-w-none;
+}
+
+.prose-notes h1 {
+  @apply text-3xl font-serif font-semibold text-ink-900 mt-8 mb-4;
+}
+
+.prose-notes h2 {
+  @apply text-2xl font-serif font-semibold text-ink-800 mt-6 mb-3;
+}
+
+.prose-notes h3 {
+  @apply text-xl font-serif font-medium text-ink-800 mt-4 mb-2;
+}
+
+.prose-notes p {
+  @apply text-ink-700 leading-relaxed mb-4;
+}
+
+.prose-notes ul, .prose-notes ol {
+  @apply my-4 pl-6;
+}
+
+.prose-notes li {
+  @apply text-ink-700 mb-1;
+}
+
+.prose-notes blockquote {
+  @apply border-l-4 border-accent-400 pl-4 italic text-ink-600 my-4;
+}
+
+.prose-notes pre {
+  @apply bg-ink-900 text-parchment-100 rounded-lg p-4 overflow-x-auto my-4;
+}
+
+.prose-notes code {
+  @apply font-mono text-sm;
+}
+
+.prose-notes a {
+  @apply text-accent-600 hover:text-accent-700 underline;
+}
+
+.prose-notes hr {
+  @apply border-parchment-300 my-8;
+}
+
+.prose-notes img {
+  @apply rounded-lg shadow-md my-4;
+}
+
+.prose-notes table {
+  @apply w-full border-collapse my-4;
+}
+
+.prose-notes th, .prose-notes td {
+  @apply border border-parchment-300 px-4 py-2 text-left;
+}
+
+.prose-notes th {
+  @apply bg-parchment-100 font-medium;
+}
