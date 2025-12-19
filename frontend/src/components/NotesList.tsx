@@ -72,7 +72,7 @@ function NoteCard({ note, onDelete }: NoteCardProps) {
 
   return (
     <Link
-      to={`/notes/${note.id}`}
+      to={`/notes/${note.id}/edit`}
       className="group relative p-5 bg-zinc-800/50 rounded-xl border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-800 transition-all"
     >
       <h3 className="font-medium text-zinc-100 group-hover:text-emerald-400 transition-colors truncate pr-8">

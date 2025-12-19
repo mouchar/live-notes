@@ -124,8 +124,8 @@ describe('NotesList', () => {
 
       await waitFor(() => {
         const links = screen.getAllByRole('link')
-        expect(links.some(link => link.getAttribute('href') === '/notes/1')).toBe(true)
-        expect(links.some(link => link.getAttribute('href') === '/notes/2')).toBe(true)
+        expect(links.some(link => link.getAttribute('href') === '/notes/1/edit')).toBe(true)
+        expect(links.some(link => link.getAttribute('href') === '/notes/2/edit')).toBe(true)
       })
     })
 

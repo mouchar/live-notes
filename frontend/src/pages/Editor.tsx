@@ -149,7 +149,7 @@ export function Editor() {
       // Clear draft after successful save
       clearDraft()
       // Update URL without full navigation
-      window.history.replaceState(null, '', `/notes/${newNote.id}`)
+      window.history.replaceState(null, '', `/notes/${newNote.id}/edit`)
     } else if (note) {
       // Update existing note
       const updatedNote = await notesApi.update(note.id, { title, content })
