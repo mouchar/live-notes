@@ -2,8 +2,8 @@
  * Login page component.
  */
 
-import { useState, FormEvent } from 'react'
-import { Link, useNavigate, useLocation } from 'react-router-dom'
+import { useState, useEffect, FormEvent } from 'react'
+import { Link, useNavigate, useLocation, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { LoadingSpinner } from '../components/LoadingSpinner'
 import { ApiError } from '../services/api'
@@ -19,9 +19,21 @@ export function Login() {
   const { login } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
+  const [searchParams, setSearchParams] = useSearchParams()
 
   // Get redirect destination from location state
   const from = (location.state as { from?: Location })?.from?.pathname || '/dashboard'
+
+  // T039b: Handle OAuth error from URL params (FR-021)
+  useEffect(() => {
+    const oauthError = searchParams.get('error')
+    if (oauthError) {
+      setError(decodeURIComponent(oauthError.replace(/\+/g, ' ')))
+      // Clear the error param from URL to prevent showing on refresh
+      searchParams.delete('error')
+      setSearchParams(searchParams, { replace: true })
+    }
+  }, [searchParams, setSearchParams])
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()

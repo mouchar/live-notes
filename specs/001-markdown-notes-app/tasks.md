@@ -93,10 +93,10 @@
 - [x] T035 [US1] Implement email/password login endpoint in backend/src/api/auth.py (POST /auth/login)
 - [x] T036 [US1] Implement logout endpoint in backend/src/api/auth.py (POST /auth/logout)
 - [x] T037 [US1] Implement current user endpoint in backend/src/api/auth.py (GET /auth/me)
-- [ ] T038 [US1] Implement GitHub OAuth endpoints in backend/src/api/auth.py (GET /auth/github/login, /callback)
-- [ ] T039 [US1] Implement Google OAuth endpoints in backend/src/api/auth.py (GET /auth/google/login, /callback)
-- [ ] T039a [US1] Add OAuth scope validation and error response for denied scopes in backend/src/api/auth.py (FR-021)
-- [ ] T039b [US1] Add frontend error display for OAuth scope denial in frontend/src/pages/Login.tsx (FR-021)
+- [x] T038 [US1] Implement GitHub OAuth endpoints in backend/src/api/auth.py (GET /auth/github/login, /callback)
+- [x] T039 [US1] Implement Google OAuth endpoints in backend/src/api/auth.py (GET /auth/google/login, /callback)
+- [x] T039a [US1] Add OAuth scope validation and error response for denied scopes in backend/src/api/auth.py (FR-021)
+- [x] T039b [US1] Add frontend error display for OAuth scope denial in frontend/src/pages/Login.tsx (FR-021)
 - [x] T040 [P] [US1] Create Login page component in frontend/src/pages/Login.tsx
 - [x] T041 [P] [US1] Create Register page component in frontend/src/pages/Register.tsx
 - [x] T042 [US1] Create auth service helpers in frontend/src/services/auth.ts (login, register, logout, getMe)
@@ -122,9 +122,9 @@
 - [x] T047 [P] [US2] Contract test for GET /notes/{id} in backend/tests/contract/test_notes_get.py
 - [x] T048 [P] [US2] Contract test for PATCH /notes/{id} in backend/tests/contract/test_notes_update.py
 - [x] T049 [P] [US2] Unit test for notes service in backend/tests/unit/test_notes_service.py
-- [ ] T050 [P] [US2] Frontend test for Editor component in frontend/tests/components/Editor.test.tsx
-- [ ] T051 [P] [US2] Frontend test for Preview component in frontend/tests/components/Preview.test.tsx
-- [ ] T051a [P] [US2] Frontend test for SyntaxHelp component in frontend/tests/components/SyntaxHelp.test.tsx
+- [x] T050 [P] [US2] Frontend test for Editor component in frontend/tests/components/Editor.test.tsx
+- [x] T051 [P] [US2] Frontend test for Preview component in frontend/tests/components/Preview.test.tsx
+- [x] T051a [P] [US2] Frontend test for SyntaxHelp component in frontend/tests/components/SyntaxHelp.test.tsx
 
 ### Implementation for User Story 2
 
@@ -136,10 +136,10 @@
 - [x] T057 [US2] Add ownership validation (403 for non-owners) in backend/src/api/notes.py (FR-013)
 - [x] T058 [P] [US2] Create markdown Editor component in frontend/src/components/NoteEditor.tsx
 - [x] T059 [P] [US2] Create live Preview component with react-markdown in frontend/src/components/NoteEditor.tsx (FR-024 XSS-safe)
-- [ ] T060 [P] [US2] Create SyntaxHelp component in frontend/src/components/SyntaxHelp.tsx (FR-023)
+- [x] T060 [P] [US2] Create SyntaxHelp component in frontend/src/components/SyntaxHelp.tsx (FR-023)
 - [x] T061 [US2] Create notes API service in frontend/src/services/notes.ts
 - [x] T062 [US2] Create Editor page with split pane layout in frontend/src/pages/Editor.tsx
-- [ ] T063 [US2] Implement draft auto-save to localStorage in frontend/src/pages/Editor.tsx (edge case recovery)
+- [x] T063 [US2] Implement draft auto-save to localStorage in frontend/src/pages/Editor.tsx (edge case recovery)
 - [x] T064 [US2] Add editor routes to frontend/src/App.tsx (/notes/new, /notes/:id/edit)
 
 **Checkpoint**: User Story 2 complete - users can create and edit notes with live preview
@@ -158,9 +158,9 @@
 
 - [x] T065 [P] [US3] Contract test for GET /notes in backend/tests/contract/test_notes_list.py
 - [x] T066 [P] [US3] Contract test for DELETE /notes/{id} in backend/tests/contract/test_notes_delete.py
-- [ ] T067 [P] [US3] Integration test for notes isolation in backend/tests/integration/test_notes_isolation.py
-- [ ] T068 [P] [US3] Frontend test for NotesList component in frontend/tests/components/NotesList.test.tsx
-- [ ] T069 [P] [US3] Frontend test for Dashboard page in frontend/tests/components/Dashboard.test.tsx
+- [x] T067 [P] [US3] Integration test for notes isolation in backend/tests/integration/test_notes_isolation.py
+- [x] T068 [P] [US3] Frontend test for NotesList component in frontend/tests/components/NotesList.test.tsx
+- [x] T069 [P] [US3] Frontend test for Dashboard page in frontend/tests/components/Dashboard.test.tsx
 
 ### Implementation for User Story 3
 
@@ -172,7 +172,7 @@
 - [x] T075 [P] [US3] Create delete confirmation dialog in frontend/src/components/NotesList.tsx (FR-017)
 - [x] T076 [US3] Create Dashboard page with notes list in frontend/src/pages/Dashboard.tsx
 - [x] T077 [US3] Add dashboard route to frontend/src/App.tsx
-- [ ] T078 [US3] Implement search/filter UI in frontend/src/pages/Dashboard.tsx
+- [x] T078 [US3] Implement search/filter UI in frontend/src/pages/Dashboard.tsx
 
 **Checkpoint**: User Story 3 complete - users can browse, search, and delete notes
 
@@ -187,7 +187,7 @@
 ### Tests for Account Management
 
 - [x] T079 [P] Contract test for DELETE /users/me in backend/tests/contract/test_users_delete.py
-- [ ] T080 [P] Frontend test for Profile page in frontend/tests/components/Profile.test.tsx
+- [x] T080 [P] Frontend test for Profile page in frontend/tests/components/Profile.test.tsx
 
 ### Implementation for Account Management
 
@@ -203,15 +203,15 @@
 
 **Purpose**: Final integration, error handling, and documentation
 
-- [ ] T086 [P] Add error boundary component in frontend/src/components/ErrorBoundary.tsx
-- [ ] T087 [P] Add network error handling/retry UI in frontend/src/components/ErrorNotification.tsx
-- [ ] T088 [P] Add localStorage unavailable notification (FR-026) in frontend/src/pages/Editor.tsx
+- [x] T086 [P] Add error boundary component in frontend/src/components/ErrorBoundary.tsx
+- [x] T087 [P] Add network error handling/retry UI in frontend/src/components/ErrorNotification.tsx
+- [x] T088 [P] Add localStorage unavailable notification (FR-026) in frontend/src/pages/Editor.tsx
 - [x] T089 Create README.md with project overview and setup instructions
 - [x] T090 Create Dockerfile for backend in backend/Dockerfile
 - [x] T091 Create Dockerfile for frontend in frontend/Dockerfile
-- [ ] T092 Verify docker-compose.yml works end-to-end
-- [ ] T093 Run quickstart.md validation (manual test all scenarios)
-- [ ] T094 Code cleanup and final linting pass
+- [x] T092 Verify docker-compose.yml works end-to-end
+- [x] T093 Run quickstart.md validation (manual test all scenarios)
+- [x] T094 Code cleanup and final linting pass
 
 ---
 

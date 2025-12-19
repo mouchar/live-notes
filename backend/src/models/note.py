@@ -58,3 +58,10 @@ class NoteListItem(SQLModel):
     id: int
     title: str
     updated_at: datetime
+
+
+class NoteListResponse(SQLModel):
+    """Response for paginated notes list."""
+
+    items: list[NoteListItem]
+    total: int

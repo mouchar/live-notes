@@ -9,6 +9,7 @@ import { LoadingSpinner } from './LoadingSpinner'
 
 interface NotesListProps {
   onCreateNew: () => void
+  searchQuery?: string
 }
 
 interface NoteCardProps {
@@ -139,18 +140,18 @@ function NoteCard({ note, onDelete }: NoteCardProps) {
 }
 
 /**
- * Notes list with loading and empty states.
+ * Notes list with loading, empty states, and search filtering.
  */
-export function NotesList({ onCreateNew }: NotesListProps) {
+export function NotesList({ onCreateNew, searchQuery = '' }: NotesListProps) {
   const [notes, setNotes] = useState<NoteListItem[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
-  const fetchNotes = async () => {
+  const fetchNotes = async (search?: string) => {
     setIsLoading(true)
     setError(null)
     try {
-      const data = await notesApi.list()
+      const data = await notesApi.list({ search })
       setNotes(data)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load notes')
@@ -159,9 +160,15 @@ export function NotesList({ onCreateNew }: NotesListProps) {
     }
   }
 
+  // Fetch notes on mount and when search query changes
   useEffect(() => {
-    fetchNotes()
-  }, [])
+    // Debounce search to avoid too many API calls
+    const timer = setTimeout(() => {
+      fetchNotes(searchQuery || undefined)
+    }, searchQuery ? 300 : 0) // Immediate fetch on initial load, debounce on search
+
+    return () => clearTimeout(timer)
+  }, [searchQuery])
 
   const handleNoteDeleted = useCallback((deletedId: number) => {
     setNotes((prev) => prev.filter((n) => n.id !== deletedId))
@@ -190,6 +197,35 @@ export function NotesList({ onCreateNew }: NotesListProps) {
   }
 
   if (notes.length === 0) {
+    // Different message for search with no results vs empty notes list
+    if (searchQuery) {
+      return (
+        <div className="text-center py-16">
+          <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-zinc-800 flex items-center justify-center">
+            <svg
+              className="w-8 h-8 text-zinc-500"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={1.5}
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              />
+            </svg>
+          </div>
+          <h3 className="text-lg font-medium text-zinc-100 mb-2">
+            No notes found
+          </h3>
+          <p className="text-zinc-500">
+            No notes match "{searchQuery}"
+          </p>
+        </div>
+      )
+    }
+
     return (
       <div className="text-center py-16">
         <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-zinc-800 flex items-center justify-center">

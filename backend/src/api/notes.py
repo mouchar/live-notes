@@ -6,7 +6,7 @@ from typing import Annotated
 from fastapi import APIRouter, HTTPException, Query, status
 
 from src.api.deps import CurrentUser, SessionDep
-from src.models import Note, NoteCreate, NotePublic, NoteUpdate, NoteListItem
+from src.models import Note, NoteCreate, NoteListItem, NoteListResponse, NotePublic, NoteUpdate
 from src.services.notes import NotesService, validate_note_size
 
 logger = logging.getLogger(__name__)
@@ -49,7 +49,7 @@ async def create_note(
     return note
 
 
-@router.get("", response_model=list[NoteListItem])
+@router.get("", response_model=NoteListResponse)
 async def list_notes(
     current_user: CurrentUser,
     session: SessionDep,
@@ -58,7 +58,7 @@ async def list_notes(
     order: Annotated[str, Query(description="Sort order")] = "desc",
     limit: Annotated[int, Query(ge=1, le=100)] = 50,
     offset: Annotated[int, Query(ge=0)] = 0,
-) -> list[NoteListItem]:
+) -> NoteListResponse:
     """List user's notes with optional filtering and pagination.
 
     Args:
@@ -71,7 +71,7 @@ async def list_notes(
         offset: Number of notes to skip
 
     Returns:
-        List of notes
+        Paginated list of notes with total count
     """
     service = NotesService(session)
     notes = service.list_by_user(
@@ -82,8 +82,10 @@ async def list_notes(
         limit=limit,
         offset=offset,
     )
+    total = service.count_by_user(user_id=current_user.id, search=search)
 
-    return [NoteListItem(id=n.id, title=n.title, updated_at=n.updated_at) for n in notes]
+    items = [NoteListItem(id=n.id, title=n.title, updated_at=n.updated_at) for n in notes]
+    return NoteListResponse(items=items, total=total)
 
 
 @router.get("/{note_id}", response_model=NotePublic)

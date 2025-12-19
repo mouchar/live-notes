@@ -1,8 +1,8 @@
 """Notes service for CRUD operations."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
-from sqlmodel import Session, select, col
+from sqlmodel import Session, col, select
 
 from src.models import Note
 from src.models.note import MAX_NOTE_SIZE
@@ -30,8 +30,8 @@ class NotesService:
             user_id=user_id,
             title=title,
             content=content,
-            created_at=datetime.now(timezone.utc),
-            updated_at=datetime.now(timezone.utc),
+            created_at=datetime.now(UTC),
+            updated_at=datetime.now(UTC),
         )
         self.session.add(note)
         self.session.commit()
@@ -69,7 +69,7 @@ class NotesService:
             note.title = title
         if content is not None:
             note.content = content
-        note.updated_at = datetime.now(timezone.utc)
+        note.updated_at = datetime.now(UTC)
         self.session.add(note)
         self.session.commit()
         self.session.refresh(note)

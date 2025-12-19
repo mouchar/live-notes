@@ -29,14 +29,35 @@ export interface UpdateNoteData {
   content?: string
 }
 
+export interface ListNotesParams {
+  search?: string
+  sort?: 'updated_at' | 'created_at' | 'title'
+  order?: 'asc' | 'desc'
+  limit?: number
+  offset?: number
+}
+
 /**
  * Notes API methods.
  */
 export const notesApi = {
   /**
    * List all notes for the current user.
+   * @param params - Optional filtering and pagination parameters
    */
-  list: () => api.get<NoteListItem[]>('/notes'),
+  list: async (params?: ListNotesParams): Promise<NoteListItem[]> => {
+    const searchParams = new URLSearchParams()
+    if (params?.search) searchParams.set('search', params.search)
+    if (params?.sort) searchParams.set('sort', params.sort)
+    if (params?.order) searchParams.set('order', params.order)
+    if (params?.limit) searchParams.set('limit', String(params.limit))
+    if (params?.offset) searchParams.set('offset', String(params.offset))
+
+    const queryString = searchParams.toString()
+    const url = queryString ? `/notes?${queryString}` : '/notes'
+    const response = await api.get<{ items: NoteListItem[]; total: number }>(url)
+    return response.items
+  },
 
   /**
    * Get a single note by ID.

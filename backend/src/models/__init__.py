@@ -4,6 +4,7 @@ from src.models.note import (
     Note,
     NoteCreate,
     NoteListItem,
+    NoteListResponse,
     NotePublic,
     NoteUpdate,
 )
@@ -24,6 +25,7 @@ __all__ = [
     "Note",
     "NoteCreate",
     "NoteListItem",
+    "NoteListResponse",
     "NotePublic",
     "NoteUpdate",
 ]

@@ -10,6 +10,7 @@ interface NoteEditorProps {
   initialContent?: string
   onSave: (title: string, content: string) => Promise<void>
   onCancel?: () => void
+  onDraftChange?: (title: string, content: string) => void
   isLoading?: boolean
   autoSaveDelay?: number
 }
@@ -22,6 +23,7 @@ export function NoteEditor({
   initialContent = '',
   onSave,
   onCancel,
+  onDraftChange,
   isLoading = false,
   autoSaveDelay = 2000,
 }: NoteEditorProps) {
@@ -32,6 +34,12 @@ export function NoteEditor({
   const [isSaving, setIsSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  // Sync with initialTitle/initialContent when they change (e.g., draft restore)
+  useEffect(() => {
+    setTitle(initialTitle)
+    setContent(initialContent)
+  }, [initialTitle, initialContent])
+
   // Track changes
   useEffect(() => {
     if (title !== initialTitle || content !== initialContent) {
@@ -39,16 +47,12 @@ export function NoteEditor({
     }
   }, [title, content, initialTitle, initialContent])
 
-  // Auto-save with debounce
+  // Notify parent of draft changes (T063)
   useEffect(() => {
-    if (!isDirty || !title.trim()) return
-
-    const timer = setTimeout(async () => {
-      await handleSave()
-    }, autoSaveDelay)
-
-    return () => clearTimeout(timer)
-  }, [title, content, isDirty, autoSaveDelay])
+    if (onDraftChange && isDirty) {
+      onDraftChange(title, content)
+    }
+  }, [title, content, isDirty, onDraftChange])
 
   const handleSave = useCallback(async () => {
     if (!title.trim()) {
@@ -69,6 +73,17 @@ export function NoteEditor({
       setIsSaving(false)
     }
   }, [title, content, onSave])
+
+  // Auto-save with debounce
+  useEffect(() => {
+    if (!isDirty || !title.trim()) return
+
+    const timer = setTimeout(async () => {
+      await handleSave()
+    }, autoSaveDelay)
+
+    return () => clearTimeout(timer)
+  }, [title, content, isDirty, autoSaveDelay, handleSave])
 
   // Keyboard shortcut: Ctrl/Cmd + S to save
   useEffect(() => {

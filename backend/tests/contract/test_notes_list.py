@@ -14,7 +14,8 @@ class TestNotesList:
         response = authenticated_client.get("/notes")
         assert response.status_code == 200
         data = response.json()
-        assert data == []
+        assert data["items"] == []
+        assert data["total"] == 0
 
     def test_list_notes_success(
         self, authenticated_client: TestClient, session, test_user
@@ -41,10 +42,11 @@ class TestNotesList:
         response = authenticated_client.get("/notes")
         assert response.status_code == 200
         data = response.json()
-        assert len(data) == 3
+        assert len(data["items"]) == 3
+        assert data["total"] == 3
 
         # Check list item structure (compact - no content)
-        for item in data:
+        for item in data["items"]:
             assert "id" in item
             assert "title" in item
             assert "updated_at" in item
@@ -90,8 +92,9 @@ class TestNotesList:
         response = authenticated_client.get("/notes")
         assert response.status_code == 200
         data = response.json()
-        assert len(data) == 1
-        assert data[0]["title"] == "My Note"
+        assert len(data["items"]) == 1
+        assert data["total"] == 1
+        assert data["items"][0]["title"] == "My Note"
 
     def test_list_notes_ordered_by_updated(
         self, authenticated_client: TestClient, session, test_user
@@ -122,12 +125,13 @@ class TestNotesList:
         response = authenticated_client.get("/notes")
         assert response.status_code == 200
         data = response.json()
-        assert len(data) == 3
+        assert len(data["items"]) == 3
+        assert data["total"] == 3
 
         # Should be ordered newest first
-        assert data[0]["title"] == "New Note"
-        assert data[1]["title"] == "Middle Note"
-        assert data[2]["title"] == "Old Note"
+        assert data["items"][0]["title"] == "New Note"
+        assert data["items"][1]["title"] == "Middle Note"
+        assert data["items"][2]["title"] == "Old Note"
 
     def test_list_notes_unauthenticated(self, client: TestClient):
         """Should return 401 when not authenticated."""

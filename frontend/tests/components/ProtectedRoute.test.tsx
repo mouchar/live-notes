@@ -6,7 +6,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import { ProtectedRoute } from '../../src/components/ProtectedRoute'
-import { AuthProvider, useAuth } from '../../src/contexts/AuthContext'
+import { AuthProvider } from '../../src/contexts/AuthContext'
 
 // Mock the API
 vi.mock('../../src/services/api', () => ({
@@ -25,7 +25,7 @@ vi.mock('../../src/services/api', () => ({
 const ProtectedContent = () => <div>Protected Content</div>
 const LoginPage = () => <div>Login Page</div>
 
-const renderWithRouter = (initialRoute: string, mockAuthState?: 'authenticated' | 'loading') => {
+const renderWithRouter = (initialRoute: string, _mockAuthState?: 'authenticated' | 'loading') => {
   return render(
     <MemoryRouter initialEntries={[initialRoute]}>
       <AuthProvider>
