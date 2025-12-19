@@ -49,7 +49,7 @@ class TestNotesGet:
     ):
         """Should return 403 when note belongs to another user (FR-013)."""
         # Create a note owned by a different user
-        from src.models import User, AuthProvider
+        from src.models import AuthProvider, User
 
         other_user = User(
             email="other@example.com",

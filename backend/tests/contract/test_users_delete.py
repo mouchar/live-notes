@@ -1,6 +1,5 @@
 """Contract tests for DELETE /users/me endpoint."""
 
-import pytest
 from starlette.testclient import TestClient
 
 from src.models import Note, User
@@ -24,7 +23,7 @@ class TestUsersDelete:
         assert deleted_user is None
 
     def test_delete_account_clears_cookie(
-        self, authenticated_client: TestClient, test_user, session
+        self, authenticated_client: TestClient, _test_user, _session
     ):
         """Should clear auth cookie after account deletion."""
         response = authenticated_client.delete("/users/me")

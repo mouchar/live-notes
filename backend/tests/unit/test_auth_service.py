@@ -1,17 +1,16 @@
 """Unit tests for auth service."""
 
-import pytest
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 
+from src.config import get_settings
 from src.services.auth import (
     create_access_token,
-    verify_token,
     hash_password,
-    verify_password,
     validate_email,
     validate_password_strength,
+    verify_password,
+    verify_token,
 )
-from src.config import get_settings
 
 
 class TestPasswordHashing:
@@ -81,16 +80,16 @@ class TestJWT:
 
     def test_token_expiration(self):
         """Token should have correct expiration time (1 week)."""
+
         from jose import jwt
-        from datetime import timezone
 
         settings = get_settings()
         token = create_access_token(123)
         payload = jwt.decode(
             token, settings.secret_key, algorithms=[settings.jwt_algorithm]
         )
-        exp = datetime.fromtimestamp(payload["exp"], tz=timezone.utc)
-        now = datetime.now(timezone.utc)
+        exp = datetime.fromtimestamp(payload["exp"], tz=UTC)
+        now = datetime.now(UTC)
         # Should expire in approximately 7 days (6-7 due to timing)
         diff = exp - now
         assert 6 <= diff.days <= 7

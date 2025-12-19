@@ -1,6 +1,5 @@
 """Contract tests for POST /auth/logout endpoint."""
 
-import pytest
 from fastapi.testclient import TestClient
 
 

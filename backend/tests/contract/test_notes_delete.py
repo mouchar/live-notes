@@ -10,7 +10,7 @@ class TestNotesDelete:
     """Tests for deleting notes (FR-011)."""
 
     @pytest.fixture
-    def test_note(self, authenticated_client: TestClient, session, test_user) -> Note:
+    def test_note(self, _authenticated_client: TestClient, session, test_user) -> Note:
         """Create a note for testing."""
         from datetime import datetime
 

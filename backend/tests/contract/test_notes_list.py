@@ -1,6 +1,5 @@
 """Contract tests for GET /notes endpoint (list notes)."""
 
-import pytest
 from starlette.testclient import TestClient
 
 from src.models.note import Note

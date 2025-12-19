@@ -1,7 +1,7 @@
 """Pytest fixtures for backend tests."""
 
 from collections.abc import Generator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from fastapi.testclient import TestClient
@@ -48,14 +48,14 @@ def engine_fixture():
 
 
 @pytest.fixture(name="session")
-def session_fixture(engine) -> Generator[Session, None, None]:
+def session_fixture(engine) -> Generator[Session]:
     """Create database session for tests."""
     with Session(engine) as session:
         yield session
 
 
 @pytest.fixture(name="client")
-def client_fixture(session: Session, settings: Settings) -> Generator[TestClient, None, None]:
+def client_fixture(session: Session, settings: Settings) -> Generator[TestClient]:
     """Create test client with overridden dependencies."""
 
     def get_session_override():
@@ -84,8 +84,8 @@ def test_user_fixture(session: Session) -> User:
         display_name="Test User",
         auth_provider=AuthProvider.EMAIL,
         hashed_password=hash_password("testpassword123"),
-        created_at=datetime.now(timezone.utc),
-        updated_at=datetime.now(timezone.utc),
+        created_at=datetime.now(UTC),
+        updated_at=datetime.now(UTC),
     )
     session.add(user)
     session.commit()
@@ -96,18 +96,19 @@ def test_user_fixture(session: Session) -> User:
 @pytest.fixture(name="auth_token")
 def auth_token_fixture(test_user: User, settings: Settings) -> str:
     """Create JWT token for test user using test settings."""
-    from jose import jwt
     from datetime import timedelta
 
-    expire = datetime.now(timezone.utc) + timedelta(days=settings.jwt_expire_days)
+    from jose import jwt
+
+    expire = datetime.now(UTC) + timedelta(days=settings.jwt_expire_days)
     to_encode = {"sub": str(test_user.id), "exp": expire}  # sub must be string
     return jwt.encode(to_encode, settings.secret_key, algorithm=settings.jwt_algorithm)
 
 
 @pytest.fixture(name="authenticated_client")
 def authenticated_client_fixture(
-    client: TestClient, test_user: User, auth_token: str
-) -> Generator[TestClient, None, None]:
+    client: TestClient, _test_user: User, auth_token: str
+) -> Generator[TestClient]:
     """Create test client with authentication cookie."""
     client.cookies.set("token", auth_token)
     yield client

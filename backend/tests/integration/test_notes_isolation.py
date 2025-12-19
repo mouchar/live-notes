@@ -7,8 +7,6 @@ import pytest
 from fastapi import status
 from httpx import AsyncClient
 
-from src.models import AuthProvider
-
 
 @pytest.fixture
 async def user1_token(async_client: AsyncClient):
@@ -71,7 +69,7 @@ class TestNotesIsolation:
         self,
         async_client: AsyncClient,
         user1_token: str,
-        user2_token: str,
+        _user2_token: str,
         user1_note: dict,
         user2_note: dict,
     ):
@@ -184,7 +182,7 @@ class TestNotesIsolation:
         async_client: AsyncClient,
         user1_token: str,
         user2_token: str,
-        user1_note: dict,
+        _user1_note: dict,
         user2_note: dict,
     ):
         """Deleting user 1's account should not affect user 2's notes."""

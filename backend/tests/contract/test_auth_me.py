@@ -1,6 +1,5 @@
 """Contract tests for GET /auth/me endpoint."""
 
-import pytest
 from fastapi.testclient import TestClient
 
 from src.models import User
@@ -40,6 +39,7 @@ class TestAuthMe:
     def test_get_current_user_expired_token(self, client: TestClient, settings):
         """Should return 401 with expired token."""
         from datetime import datetime, timedelta
+
         from jose import jwt
 
         # Create an expired token

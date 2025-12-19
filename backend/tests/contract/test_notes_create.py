@@ -1,6 +1,5 @@
 """Contract tests for POST /notes endpoint."""
 
-import pytest
 from fastapi.testclient import TestClient
 
 

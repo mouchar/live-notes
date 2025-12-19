@@ -1,10 +1,10 @@
 """Unit tests for notes service."""
 
+
 import pytest
-from datetime import datetime, timezone
 from sqlmodel import Session
 
-from src.models import Note, User, AuthProvider
+from src.models import AuthProvider, Note, User
 from src.services.notes import NotesService
 
 

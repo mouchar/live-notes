@@ -4,14 +4,14 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlmodel import Session, select
 
-from src.models import User, AuthProvider
+from src.models import AuthProvider, User
 
 
 @pytest.mark.skip(reason="httpx TestClient cookie handling issue - contract tests cover this")
 class TestEmailRegistrationFlow:
     """Integration tests for complete email registration flow."""
 
-    def test_full_registration_login_flow(self, client: TestClient, session: Session):
+    def test_full_registration_login_flow(self, client: TestClient, _session: Session):
         """Should register, then login with same credentials."""
         # Step 1: Register
         reg_response = client.post(
@@ -56,7 +56,7 @@ class TestEmailRegistrationFlow:
         assert user.provider_id is None  # No OAuth provider
 
     def test_session_persists_across_requests(
-        self, client: TestClient, session: Session
+        self, client: TestClient, _session: Session
     ):
         """Should maintain session across multiple requests."""
         # Register - cookie is automatically persisted by httpx

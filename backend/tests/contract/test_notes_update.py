@@ -90,7 +90,7 @@ class TestNotesUpdate:
         self, authenticated_client: TestClient, session: Session
     ):
         """Should return 403 when note belongs to another user (FR-013)."""
-        from src.models import User, AuthProvider
+        from src.models import AuthProvider, User
 
         other_user = User(
             email="other@example.com",
